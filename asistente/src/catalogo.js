@@ -38,7 +38,8 @@ export const CATALOGO = {
     soporte: "El soporte mensual empieza el mismo día en que se paga.",
   },
   pagos: {
-    metodos: ["USDT (Binance Pay)", "Zinli", "PayPal", "Pago móvil o transferencia en bolívares a la tasa oficial del día"],
+    metodos: ["Pago móvil (Venezuela, en bolívares a la tasa oficial del día)", "Transferencia bancaria (Venezuela, en bolívares a la tasa oficial del día)", "USDT (Binance Pay)", "Zinli", "PayPal"],
+    datos_de_cobro: "No des números de cuenta ni de teléfono de cobro: los entrega un asesor al contratar.",
     esquema: "Pago único: 50% para empezar y 50% al aprobar el resultado, antes de publicar. Diagnóstico: 100% por adelantado. Soporte y asistente: se paga cada mes por adelantado, sin permanencia: se cancela con 5 días de aviso y no se cobra el mes siguiente.",
   },
   cambios: {

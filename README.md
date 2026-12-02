@@ -37,7 +37,7 @@ Estos precios son una propuesta basada en rangos de mercado para freelancers en 
 | Tema | Definición |
 | --- | --- |
 | Entrega | Inicio 5 días hábiles · Negocio 10 · Pro 20 · Diagnóstico 3 · Optimización completa 7 · Asistente adicional 3. Cuentan desde el anticipo y el material del cliente. |
-| Pagos | USDT (Binance Pay), Zinli, PayPal, Pago móvil o transferencia en bolívares a la tasa oficial del día. |
+| Pagos | Pago móvil y transferencia en Venezuela (bolívares, tasa oficial del día), USDT (Binance Pay), Zinli, PayPal. |
 | Esquema de pago | Pago único: 50% al empezar y 50% al aprobar, antes de publicar. Diagnóstico: 100% por adelantado. Soporte y asistente: mensual por adelantado, sin permanencia (5 días de aviso). |
 | Cambios | Rondas incluidas según plan; ronda adicional $20. Errores de lo entregado: gratis por 15 días. |
 | Reembolsos | Antes del primer avance: 100% del anticipo. Después: no se devuelve, se entrega lo avanzado. Diagnóstico entregado y mes de soporte en curso: sin reembolso. |
