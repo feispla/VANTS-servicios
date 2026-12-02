@@ -2,7 +2,7 @@ name = "vants-asistente"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
-# NO desplegar sin autorización del propietario.
+# Desplegado el 2026-12-02 (vants-asistente.vants.workers.dev). Los secretos se ponen en el panel de Cloudflare, nunca en el repo.
 # Antes de desplegar:
 #   1. Crear el KV:   wrangler kv namespace create CHAT_KV   -> pegar el id abajo
 #   2. Secretos:      wrangler secret put ANTHROPIC_API_KEY
@@ -15,4 +15,4 @@ MODELO = "claude-haiku-5-5"
 
 [[kv_namespaces]]
 binding = "CHAT_KV"
-id = "REEMPLAZAR_CON_EL_ID_DEL_KV"
+id = "08eb402876484866a18de978e1814b5e"
