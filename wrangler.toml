@@ -1,0 +1,13 @@
+# Worker de la web de servicios: sirve el build de Vite (dist/) como recursos estáticos.
+# Publicación: npm run deploy  (build + wrangler deploy). Dominio: servicios.vants.cc
+name = "vants-servicios"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+# SPA: cualquier ruta sin archivo (p. ej. /soporte) devuelve index.html
+not_found_handling = "single-page-application"
+
+[[routes]]
+pattern = "servicios.vants.cc"
+custom_domain = true

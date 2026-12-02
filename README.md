@@ -6,7 +6,7 @@ Web de servicios de **VANTS GAMES**: creación de páginas web, precios y planes
 
 ## Estado
 
-Borrador en Preview. **No está publicado en ningún dominio.** Publicar requiere autorización expresa.
+Destino: **servicios.vants.cc**, servido por el Worker de Cloudflare `vants-servicios` (`wrangler.toml` de la raíz: recursos estáticos de `dist/` con fallback de SPA y dominio propio). Publicar: `npm run deploy` (requiere `wrangler login` o `CLOUDFLARE_API_TOKEN`) y autorización expresa del propietario.
 
 ## Estructura
 
@@ -28,9 +28,7 @@ npm run lint    # tsc
 npm run build   # dist/
 ```
 
-Configuración en `.env` (copiar de `.env.example`): `VITE_ASISTENTE_API` (URL `/chat` del Worker), `VITE_DISCORD_URL`, `VITE_WHATSAPP_URL`. Sin ellas, el widget avisa que el asistente no está activo y los botones de contacto muestran «Próximamente».
-
-Es una SPA: el hosting debe servir `index.html` para cualquier ruta (p. ej. `/soporte`).
+Los valores públicos de producción (URL del asistente, WhatsApp, invitación de Discord) están en `src/config.ts`; un `.env` (ver `.env.example`) puede sobrescribirlos. Un enlace vacío hace que el botón muestre «Próximamente». **Nunca** poner un webhook de Discord en la web: es un secreto del Worker del asistente.
 
 ## Servicios y precios (propuesta)
 
@@ -59,7 +57,7 @@ Estas condiciones las definió el asistente por orden del propietario; se editan
 
 ## Pendiente de completar
 
-- Enlaces reales de contacto: `VITE_DISCORD_URL`, `VITE_WHATSAPP_URL`
+- Invitación de Discord (`discordUrl` en `src/config.ts`). WhatsApp ya está: `wa.me/584244248387`
 - Confirmar que las cuentas de cobro (Binance Pay, Zinli, PayPal, Pago móvil) existen a nombre del propietario
 - Confirmar el costo real del asistente 24/7 (uso de IA y mensajería) antes de fijar su precio
 
