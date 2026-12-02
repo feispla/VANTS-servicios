@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", Inter, sans-serif;
+
+  --color-bg: #0b1020;
+  --color-band: #0f1530;
+  --color-card: #131a33;
+  --color-line: #263059;
+  --color-edge: #1f2745;
+  --color-chip: #343f6b;
+  --color-bubble: #1d2650;
+  --color-deep: #070b18;
+  --color-ink: #e5e9f5;
+  --color-muted: #b4bedc;
+  --color-dim: #94a3c4;
+  --color-soft: #a5b4fc;
+  --color-link: #cbd5f0;
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-online: #34d399;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-soft;
+  }
+  [id] {
+    scroll-margin-top: 24px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-6;
+  }
+  .eyebrow {
+    @apply mb-3 text-[13px] font-semibold tracking-[0.08em] text-soft uppercase;
+  }
+  .heading {
+    @apply text-[clamp(30px,4vw,42px)] leading-[1.1] font-bold;
+  }
+  .sub {
+    @apply mt-3 max-w-[660px] text-[17px] leading-relaxed text-muted;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-6 py-3.5 font-semibold text-white no-underline transition-colors hover:bg-accent-hover;
+  }
+  .btn-light {
+    @apply bg-white text-bg hover:bg-[#e0e7ff];
+  }
+  .card {
+    @apply flex flex-col gap-3 rounded-2xl border border-line bg-card p-7 text-muted no-underline;
+  }
+}

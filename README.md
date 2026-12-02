@@ -10,18 +10,31 @@ Borrador en Preview. **No está publicado en ningún dominio.** Publicar requier
 
 ## Estructura
 
-| Archivo | Qué es |
-| --- | --- |
-| `index.html` | Página completa (inicio, servicios, precios, proceso, asistente, soporte, FAQ, contacto) |
-| `styles.css` | Estilos (oscuro, adaptable a móvil) |
-| `asistente.js` | Widget del asistente en la web: chat de texto, dictado por voz y lectura en voz alta |
-| `asistente/` | Worker de Cloudflare del asistente 24/7 (`/chat`), con pruebas (`node --test asistente/test_local.mjs`) |
+Stack: **React + TypeScript + Vite + Tailwind CSS (v4) + wouter + TanStack Query**.
 
-HTML y CSS puros, sin dependencias ni paso de build. Para verla en local: `python3 -m http.server 8000` y abrir `http://localhost:8000`.
+| Ruta / archivo | Qué es |
+| --- | --- |
+| `/` → `src/pages/Home.tsx` | Portada: inicio, servicios, precios, proceso, asistente, resumen de soporte, contacto |
+| `/soporte` → `src/pages/Soporte.tsx` | Centro de soporte: temas, preguntas frecuentes, contacto |
+| `src/data/catalogo.ts` | Todo el contenido: servicios, planes y precios, pasos, FAQ |
+| `src/components/AsistenteWidget.tsx` | Widget del asistente: chat de texto (mutación de TanStack Query), dictado por voz y lectura en voz alta |
+| `src/index.css` | Tema de Tailwind (colores y fuentes de la marca) |
+| `asistente/` | Worker de Cloudflare del asistente 24/7 (`/chat`), con pruebas (`npm run test:asistente`) |
+
+```bash
+npm install
+npm run dev     # http://localhost:8000 (el origen que el Worker permite hoy)
+npm run lint    # tsc
+npm run build   # dist/
+```
+
+Configuración en `.env` (copiar de `.env.example`): `VITE_ASISTENTE_API` (URL `/chat` del Worker), `VITE_DISCORD_URL`, `VITE_WHATSAPP_URL`. Sin ellas, el widget avisa que el asistente no está activo y los botones de contacto muestran «Próximamente».
+
+Es una SPA: el hosting debe servir `index.html` para cualquier ruta (p. ej. `/soporte`).
 
 ## Servicios y precios (propuesta)
 
-Precios en USD, ajustables en `index.html` (sección `#planes`). Dominio y alojamiento los paga el cliente.
+Precios en USD, ajustables en `src/data/catalogo.ts`. Dominio y alojamiento los paga el cliente.
 
 | Servicio | Plan | Precio |
 | --- | --- | --- |
@@ -42,11 +55,11 @@ Estos precios son una propuesta basada en rangos de mercado para freelancers en 
 | Cambios | Rondas incluidas según plan; ronda adicional $20. Errores de lo entregado: gratis por 15 días. |
 | Reembolsos | Antes del primer avance: 100% del anticipo. Después: no se devuelve, se entrega lo avanzado. Diagnóstico entregado y mes de soporte en curso: sin reembolso. |
 
-Estas condiciones las definió el asistente por orden del propietario; se editan en `index.html` (preguntas frecuentes) y en `asistente/src/catalogo.js`, que deben mantenerse iguales.
+Estas condiciones las definió el asistente por orden del propietario; se editan en `src/data/catalogo.ts` (precios y preguntas frecuentes) y en `asistente/src/catalogo.js`, que deben mantenerse iguales.
 
 ## Pendiente de completar
 
-- Enlaces reales de contacto: `[ENLACE DE DISCORD]`, `[ENLACE DE WHATSAPP]`
+- Enlaces reales de contacto: `VITE_DISCORD_URL`, `VITE_WHATSAPP_URL`
 - Confirmar que las cuentas de cobro (Binance Pay, Zinli, PayPal, Pago móvil) existen a nombre del propietario
 - Confirmar el costo real del asistente 24/7 (uso de IA y mensajería) antes de fijar su precio
 
@@ -57,14 +70,14 @@ No se usan datos ficticios: los enlaces que no existen quedan como marcador.
 - **Web:** botón «Habla con el asistente». Escribe o habla (micrófono del navegador) y puede leer las respuestas en voz alta. La voz usa el navegador: sin costo extra, pero depende de Chrome, Edge o Safari.
 - **Worker (`asistente/`):** recibe el mensaje, responde con Claude usando solo el catálogo de servicios y precios (`src/catalogo.js`), guarda el historial 24 h y **espeja cada conversación en un canal de Discord** por webhook. Si el visitante pide una persona o contratar, avisa al staff con «Pide asesor». Sin menciones: el texto del visitante nunca puede notificar a nadie.
 - **Protecciones:** solo el origen permitido, tope de mensajes por sesión, por IP y por día global (tope de gasto), mensajes de máximo 600 caracteres, el visitante no puede cambiar las reglas del asistente.
-- **Estado:** programado y probado (10 pruebas), **no desplegado**. En la web, `window.VANTS_ASISTENTE.api` está vacío hasta que se despliegue.
+- **Estado:** programado y probado (10 pruebas), **no desplegado**. En la web se activa con `VITE_ASISTENTE_API`.
 
 ### Para activarlo (requiere autorización del propietario)
 
 1. Crear el KV: `wrangler kv namespace create CHAT_KV` y pegar su id en `asistente/wrangler.toml`.
 2. Secretos: `wrangler secret put ANTHROPIC_API_KEY` y `wrangler secret put DISCORD_WEBHOOK_URL` (webhook de un canal **privado** del staff).
 3. Poner el dominio real de la web en `ALLOWED_ORIGINS`.
-4. `wrangler deploy` dentro de `asistente/` y poner la URL `/chat` en `index.html`.
+4. `wrangler deploy` dentro de `asistente/` y poner la URL `/chat` en `VITE_ASISTENTE_API` (`.env`).
 
 ## Siguiente fase
 
