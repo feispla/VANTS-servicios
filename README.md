@@ -14,6 +14,8 @@ Borrador en Preview. **No está publicado en ningún dominio.** Publicar requier
 | --- | --- |
 | `index.html` | Página completa (inicio, servicios, precios, proceso, asistente, soporte, FAQ, contacto) |
 | `styles.css` | Estilos (oscuro, adaptable a móvil) |
+| `asistente.js` | Widget del asistente en la web: chat de texto, dictado por voz y lectura en voz alta |
+| `asistente/` | Worker de Cloudflare del asistente 24/7 (`/chat`), con pruebas (`node --test asistente/test_local.mjs`) |
 
 HTML y CSS puros, sin dependencias ni paso de build. Para verla en local: `python3 -m http.server 8000` y abrir `http://localhost:8000`.
 
@@ -38,8 +40,22 @@ Estos precios son una propuesta basada en rangos de mercado para freelancers en 
 
 No se usan datos ficticios: lo que no está definido queda como marcador.
 
-## Siguiente fase (requiere autorización)
+## Asistente 24/7
 
+- **Web:** botón «Habla con el asistente». Escribe o habla (micrófono del navegador) y puede leer las respuestas en voz alta. La voz usa el navegador: sin costo extra, pero depende de Chrome, Edge o Safari.
+- **Worker (`asistente/`):** recibe el mensaje, responde con Claude usando solo el catálogo de servicios y precios (`src/catalogo.js`), guarda el historial 24 h y **espeja cada conversación en un canal de Discord** por webhook. Si el visitante pide una persona o contratar, avisa al staff con «Pide asesor». Sin menciones: el texto del visitante nunca puede notificar a nadie.
+- **Protecciones:** solo el origen permitido, tope de mensajes por sesión, por IP y por día global (tope de gasto), mensajes de máximo 600 caracteres, el visitante no puede cambiar las reglas del asistente.
+- **Estado:** programado y probado (10 pruebas), **no desplegado**. En la web, `window.VANTS_ASISTENTE.api` está vacío hasta que se despliegue.
+
+### Para activarlo (requiere autorización del propietario)
+
+1. Crear el KV: `wrangler kv namespace create CHAT_KV` y pegar su id en `asistente/wrangler.toml`.
+2. Secretos: `wrangler secret put ANTHROPIC_API_KEY` y `wrangler secret put DISCORD_WEBHOOK_URL` (webhook de un canal **privado** del staff).
+3. Poner el dominio real de la web en `ALLOWED_ORIGINS`.
+4. `wrangler deploy` dentro de `asistente/` y poner la URL `/chat` en `index.html`.
+
+## Siguiente fase
+
+- Sincronización con **WhatsApp** (WhatsApp Business Cloud API de Meta: requiere cuenta de empresa verificada, un número y plantillas aprobadas)
 - Dominio o subdominio de publicación (por ejemplo `servicios.vants.cc`)
-- Asistente 24/7 con voz, reutilizando el bot de Discord (`VANTSbot-cf`) y el núcleo de IA (`feispla/vantscore`)
-- Sincronización de conversaciones con Discord y WhatsApp
+- Costo real por conversación (uso de IA) para fijar el precio del asistente adicional

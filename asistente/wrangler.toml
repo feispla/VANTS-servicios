@@ -1,0 +1,18 @@
+name = "vants-asistente"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# NO desplegar sin autorización del propietario.
+# Antes de desplegar:
+#   1. Crear el KV:   wrangler kv namespace create CHAT_KV   -> pegar el id abajo
+#   2. Secretos:      wrangler secret put ANTHROPIC_API_KEY
+#                     wrangler secret put DISCORD_WEBHOOK_URL   (webhook de un canal privado de staff)
+#   3. Ajustar ALLOWED_ORIGINS con el dominio real de la web de servicios.
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:8000"
+MODELO = "claude-haiku-5-5"
+
+[[kv_namespaces]]
+binding = "CHAT_KV"
+id = "REEMPLAZAR_CON_EL_ID_DEL_KV"

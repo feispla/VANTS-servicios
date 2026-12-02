@@ -168,5 +168,22 @@
   </div>
 </footer>
 
+<button id="asistente-abrir" class="as-abrir" type="button" aria-expanded="false" aria-controls="asistente-panel">Habla con el asistente</button>
+<section id="asistente-panel" class="as-panel" aria-label="Asistente de VANTS" hidden>
+  <header class="as-head"><strong>Asistente VANTS</strong><span class="as-estado" aria-live="polite"></span></header>
+  <div class="as-log" role="log" aria-live="polite"><p class="as-msg bot">¡Hola! Pregúntame por precios, servicios o cómo crear tu web. También puedes hablarme con el micrófono.</p></div>
+  <form class="as-form">
+    <label for="as-input" class="sr">Tu mensaje</label>
+    <input id="as-input" name="mensaje" type="text" maxlength="600" autocomplete="off" placeholder="Escribe tu pregunta…">
+    <button type="submit" class="as-enviar">Enviar</button>
+  </form>
+  <div class="as-tools">
+    <button type="button" class="as-mic" aria-pressed="false" aria-label="Dictar por voz">Hablar</button>
+    <button type="button" class="as-voz" aria-pressed="false">Voz: desactivada</button>
+  </div>
+</section>
+<script>window.VANTS_ASISTENTE = { api: "" }; /* URL del Worker, p. ej. https://asistente.…/chat */</script>
+<script src="asistente.js" defer></script>
+
 </body>
 </html>
