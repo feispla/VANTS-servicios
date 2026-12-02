@@ -65,3 +65,7 @@ details p{margin:0;padding:0 22px 20px;color:var(--muted);font-size:15px}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:32px}
 .foot .links{gap:24px}
 @media (max-width:560px){.two{grid-template-columns:1fr}.hero,.section,.band{padding-block:64px}}
+.group{margin-top:56px;font-size:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.group span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.per{font-size:16px;font-weight:500;color:var(--muted);font-family:Inter,sans-serif}
+.note{margin:20px 0 0;color:var(--muted);font-size:15px}

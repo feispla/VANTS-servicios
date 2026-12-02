@@ -17,11 +17,24 @@ Borrador en Preview. **No está publicado en ningún dominio.** Publicar requier
 
 HTML y CSS puros, sin dependencias ni paso de build. Para verla en local: `python3 -m http.server 8000` y abrir `http://localhost:8000`.
 
-## Pendiente de completar (marcado entre corchetes en `index.html`)
+## Servicios y precios (propuesta)
 
-- Nombre, precio y contenido de cada plan: `[PLAN 1..3]`, `[PRECIO]`, `[QUÉ INCLUYE]`
-- Tiempo de entrega, métodos de pago y política de cambios
+Precios en USD, ajustables en `index.html` (sección `#planes`). Dominio y alojamiento los paga el cliente.
+
+| Servicio | Plan | Precio |
+| --- | --- | --- |
+| Creación de páginas web (pago único) | Inicio / Negocio / Pro | $150 / $350 / $700 |
+| Soporte del servicio (mensual) | Básico / Estándar / Premium | $15 / $35 / $70 por mes |
+| Optimización de la web (pago único) | Diagnóstico / Completa | $60 / $180 |
+| Asistente 24/7 adicional | — | $30 por mes |
+
+Estos precios son una propuesta basada en rangos de mercado para freelancers en Latinoamérica; el propietario decide los definitivos.
+
+## Pendiente de completar
+
+- Tiempo de entrega, métodos de pago y política de cambios (marcadores `[ ]` en las preguntas frecuentes)
 - Enlaces reales de contacto: `[ENLACE DE DISCORD]`, `[ENLACE DE WHATSAPP]`
+- Confirmar el costo real del asistente 24/7 (uso de IA y mensajería) antes de fijar su precio
 
 No se usan datos ficticios: lo que no está definido queda como marcador.
 
