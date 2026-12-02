@@ -111,10 +111,12 @@ test("el historial se conserva entre mensajes", async () => {
   assert.deepEqual(msgs.map((m) => m.content), ["primero", "ok", "segundo"]);
 });
 
-test("el prompt incluye el catálogo y no inventa pendientes", async () => {
+test("el prompt incluye el catálogo con entrega, pagos y reembolsos", async () => {
   const llamadas = simular("ok");
   await pedir(entorno(), { session: SESION, message: "hola" });
   const sys = JSON.parse(llamadas.find((l) => l.url.includes("anthropic")).init.body).system;
   assert.match(sys, /"precio":350/);
-  assert.match(sys, /tiempo de entrega/);
+  assert.match(sys, /10 días hábiles/);
+  assert.match(sys, /USDT/);
+  assert.match(sys, /100% del anticipo/);
 });
