@@ -10,7 +10,7 @@ compatibility_date = "2026-11-01"
 #   3. Ajustar ALLOWED_ORIGINS con el dominio real de la web de servicios.
 
 [vars]
-ALLOWED_ORIGINS = "http://localhost:8000"
+ALLOWED_ORIGINS = "https://servicios.vants.cc,http://localhost:8000"
 MODELO = "claude-haiku-5-5"
 
 [[kv_namespaces]]
