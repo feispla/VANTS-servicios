@@ -4,17 +4,17 @@
   --font-sans: Inter, system-ui, sans-serif;
   --font-display: "Space Grotesk", Inter, sans-serif;
 
-  --color-bg: #0b1020;
-  --color-band: #0f1530;
-  --color-card: #131a33;
-  --color-line: #263059;
-  --color-edge: #1f2745;
-  --color-chip: #343f6b;
-  --color-bubble: #1d2650;
-  --color-deep: #070b18;
+  --color-bg: #090c14;
+  --color-band: #0d1220;
+  --color-card: #11182b;
+  --color-line: #1f2a48;
+  --color-edge: #1a2238;
+  --color-chip: #2b3860;
+  --color-bubble: #182140;
+  --color-deep: #06080f;
   --color-ink: #e5e9f5;
-  --color-muted: #b4bedc;
-  --color-dim: #94a3c4;
+  --color-muted: #9aa7c7;
+  --color-dim: #7c8aad;
   --color-soft: #a5b4fc;
   --color-link: #cbd5f0;
   --color-accent: #4f46e5;
@@ -28,40 +28,45 @@
   }
   body {
     @apply bg-bg font-sans text-ink antialiased;
+    background-image: radial-gradient(900px 420px at 50% -80px, rgba(79, 70, 229, 0.16), transparent 70%);
+    background-repeat: no-repeat;
   }
   h1,
   h2,
   h3 {
-    @apply font-display text-white;
+    @apply font-display text-white tracking-[-0.02em];
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-soft;
   }
   [id] {
-    scroll-margin-top: 24px;
+    scroll-margin-top: 96px;
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1200px] px-6;
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-6;
   }
   .eyebrow {
-    @apply mb-3 text-[13px] font-semibold tracking-[0.08em] text-soft uppercase;
+    @apply mb-3 inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] text-soft uppercase;
   }
   .heading {
-    @apply text-[clamp(30px,4vw,42px)] leading-[1.1] font-bold;
+    @apply text-[clamp(28px,3.8vw,42px)] leading-[1.1] font-bold;
   }
   .sub {
-    @apply mt-3 max-w-[660px] text-[17px] leading-relaxed text-muted;
+    @apply mt-3 max-w-[640px] text-[16px] leading-relaxed text-muted sm:text-[17px];
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-6 py-3.5 font-semibold text-white no-underline transition-colors hover:bg-accent-hover;
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-[14px] font-semibold text-white no-underline transition hover:bg-accent-hover;
   }
   .btn-light {
     @apply bg-white text-bg hover:bg-[#e0e7ff];
   }
+  .btn-ghost {
+    @apply border border-line bg-white/[0.03] text-link hover:border-soft/50 hover:bg-white/[0.07] hover:text-white;
+  }
   .card {
-    @apply flex flex-col gap-3 rounded-2xl border border-line bg-card p-7 text-muted no-underline;
+    @apply flex flex-col gap-3 rounded-2xl border border-line bg-card p-6 text-muted no-underline transition-colors;
   }
 }
