@@ -1,10 +1,16 @@
-# Worker de la web de servicios: sirve el build de Vite (dist/) como recursos estáticos.
+# Worker de la web de servicios: sirve el build de Vite (dist/) + Discord OAuth2 SSO.
 # Publicación: npm run deploy  (build + wrangler deploy). Dominio: servicios.vants.cc
 name = "vants-servicios"
+main = "worker.js"
 compatibility_date = "2026-11-01"
+
+[vars]
+DISCORD_CLIENT_ID = "1564805627979632730"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 # SPA: cualquier ruta sin archivo (p. ej. /soporte) devuelve index.html
 not_found_handling = "single-page-application"
 
